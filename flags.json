@@ -1,19 +1,5 @@
 [
   {
-    "id": "FLAG_04_SMART_RECOMMENDATIONS",
-    "type": "release",
-    "environments": {
-      "dev": 100,
-      "staging": 100,
-      "prod": 100
-    },
-    "daysSinceLastChange": 48,
-    "targetingRules": [],
-    "overrides": [],
-    "winningValue": true,
-    "owner": "team-discovery"
-  },
-  {
     "id": "FLAG_05_INVENTORY_RESERVATIONS",
     "type": "release",
     "environments": {
