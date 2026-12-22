@@ -1,19 +1,5 @@
 [
   {
-    "id": "FLAG_03_ZONE_SHIPPING",
-    "type": "release",
-    "environments": {
-      "dev": 100,
-      "staging": 100,
-      "prod": 100
-    },
-    "daysSinceLastChange": 62,
-    "targetingRules": [],
-    "overrides": [],
-    "winningValue": true,
-    "owner": "team-fulfilment"
-  },
-  {
     "id": "FLAG_04_SMART_RECOMMENDATIONS",
     "type": "release",
     "environments": {
