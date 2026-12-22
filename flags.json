@@ -14,20 +14,6 @@
     "owner": "team-fulfilment"
   },
   {
-    "id": "FLAG_06_ABANDONED_PROMO_BANNER",
-    "type": "release",
-    "environments": {
-      "dev": 0,
-      "staging": 0,
-      "prod": 0
-    },
-    "daysSinceLastChange": 90,
-    "targetingRules": [],
-    "overrides": [],
-    "winningValue": false,
-    "owner": "team-growth"
-  },
-  {
     "id": "FLAG_07_LEGACY_INVOICE_TOTAL",
     "type": "release",
     "environments": {
