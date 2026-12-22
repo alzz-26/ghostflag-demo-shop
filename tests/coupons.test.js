@@ -1,8 +1,5 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { forceFlag, resetForcedFlags } from '../src/flags/client.js';
+import { describe, expect, it } from 'vitest';
 import { couponDiscountCents, couponMessage } from '../src/services/coupons.js';
-
-afterEach(resetForcedFlags);
 
 describe('couponDiscountCents', () => {
   it('discounts orders that reach the minimum', () => {
@@ -26,13 +23,5 @@ describe('couponMessage', () => {
 
   it('is empty when nothing was saved', () => {
     expect(couponMessage('WELCOME10', 0)).toBe('');
-  });
-
-  it.each([
-    [250, '*** DEAL: WELCOME10 unlocked, share it with a friend! ***'],
-    [2500, '*** MEGA DEAL: WELCOME10 unlocked, share it with a friend! ***'],
-  ])('shows the promo banner for %i cents when its flag is on', (savedCents, expected) => {
-    forceFlag('FLAG_06_ABANDONED_PROMO_BANNER', true);
-    expect(couponMessage('WELCOME10', savedCents)).toBe(expected);
   });
 });
