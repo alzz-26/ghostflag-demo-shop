@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { findCustomer } from '../data/customers.js';
 import { findProduct } from '../data/products.js';
-import { isEnabled } from '../flags/client.js';
 import { badRequest } from '../lib/errors.js';
 import { sumBy } from '../lib/money.js';
 import { couponDiscountCents, couponMessage } from './coupons.js';
@@ -12,38 +11,15 @@ import { loyaltyDiscountCents, priceLines } from './pricing.js';
 import { estimateDeliveryDays, quoteShipping } from './shipping.js';
 
 const MAX_LINE_QUANTITY = 500;
-const LEGACY_REVIEW_THRESHOLD_CENTS = 50_000;
-
-function legacyGuestSteps(lines) {
-  const needsAgeCheck = lines.some((line) => line.category === 'gifts');
-  return needsAgeCheck ? ['register', 'age-check'] : ['register'];
-}
-
-function legacyNeedsManualReview(lines) {
-  return sumBy(lines, (line) => line.unitPriceCents * line.quantity) > LEGACY_REVIEW_THRESHOLD_CENTS;
-}
 
 /** Lists the screens a customer walks through to complete the order. */
 export function planCheckoutSteps(lines, customer) {
   const steps = ['cart'];
   if (lines.length > 0) {
-    if (isEnabled('FLAG_01_NEW_CHECKOUT')) {
-      if (!customer.hasSavedAddress) {
-        steps.push('address');
-      }
-      steps.push('review');
-    } else {
-      steps.push('login');
-      if (customer.guest) {
-        steps.push(...legacyGuestSteps(lines));
-      } else {
-        steps.push('account');
-        if (legacyNeedsManualReview(lines)) {
-          steps.push('manual-review');
-        }
-      }
-      steps.push('address', 'shipping', 'confirm');
+    if (!customer.hasSavedAddress) {
+      steps.push('address');
     }
+    steps.push('review');
     steps.push('payment');
   }
   return steps;

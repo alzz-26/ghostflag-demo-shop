@@ -1,10 +1,7 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { findCustomer } from '../src/data/customers.js';
-import { forceFlag, resetForcedFlags } from '../src/flags/client.js';
 import { placeOrder, planCheckoutSteps, resolveLines } from '../src/services/checkout.js';
 import { createStock } from '../src/services/inventory.js';
-
-afterEach(resetForcedFlags);
 
 const guest = findCustomer('guest');
 const ada = findCustomer('cust-ada');
@@ -18,29 +15,6 @@ describe('planCheckoutSteps', () => {
 
   it('stays on the cart when it is empty', () => {
     expect(planCheckoutSteps([], guest)).toEqual(['cart']);
-  });
-
-  describe('with FLAG_01_NEW_CHECKOUT off', () => {
-    const giftCards = resolveLines([{ productId: 'gift-card', quantity: 1 }]);
-    const grinders = resolveLines([{ productId: 'grinder-hand', quantity: 10 }]);
-
-    it.each([
-      ['guest', guest, mugs, ['register']],
-      ['guest buying gifts', guest, giftCards, ['register', 'age-check']],
-      ['account holder', ada, mugs, ['account']],
-      ['account holder with a large order', ada, grinders, ['account', 'manual-review']],
-    ])('walks a %s through the legacy steps', (_label, customer, lines, accountSteps) => {
-      forceFlag('FLAG_01_NEW_CHECKOUT', false);
-      expect(planCheckoutSteps(lines, customer)).toEqual([
-        'cart',
-        'login',
-        ...accountSteps,
-        'address',
-        'shipping',
-        'confirm',
-        'payment',
-      ]);
-    });
   });
 });
 
