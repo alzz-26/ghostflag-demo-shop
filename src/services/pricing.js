@@ -10,24 +10,10 @@ const WHOLESALE_BONUS_PERCENT = 5;
 const LOYALTY_POINTS_REQUIRED = 1000;
 const LOYALTY_PERCENT = 3;
 
-const LEGACY_CATEGORY_PERCENT = new Map([
-  ['kitchen', 4],
-  ['office', 6],
-]);
-const LEGACY_DOZEN = 12;
-
 function tierPercent(quantity, customer) {
   const tier = QUANTITY_TIERS.find(({ minQuantity }) => quantity >= minQuantity);
   const basePercent = tier?.percentOff ?? 0;
   return customer.wholesale ? basePercent + WHOLESALE_BONUS_PERCENT : basePercent;
-}
-
-function legacyWholesaleDiscount(grossCents, category) {
-  return percentOf(grossCents, LEGACY_CATEGORY_PERCENT.get(category) ?? 0);
-}
-
-function legacyDozenDiscount(line) {
-  return Math.floor(line.quantity / LEGACY_DOZEN) * line.unitPriceCents;
 }
 
 export function priceLines(lines, customer) {
@@ -36,16 +22,7 @@ export function priceLines(lines, customer) {
     const grossCents = line.unitPriceCents * line.quantity;
     let discountCents = 0;
     if (line.discountable) {
-      if (isEnabled('FLAG_02_TIERED_PRICING')) {
-        discountCents = percentOf(grossCents, tierPercent(line.quantity, customer));
-      } else {
-        const wholesaleCents = legacyWholesaleDiscount(grossCents, line.category);
-        if (customer.wholesale) {
-          discountCents = wholesaleCents;
-        } else if (line.quantity >= LEGACY_DOZEN) {
-          discountCents = legacyDozenDiscount(line);
-        }
-      }
+      discountCents = percentOf(grossCents, tierPercent(line.quantity, customer));
     }
     priced.push({ ...line, grossCents, discountCents, netCents: grossCents - discountCents });
   }
