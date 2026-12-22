@@ -33,19 +33,6 @@ describe('priceLines', () => {
     const line = { unitPriceCents: 5000, quantity: 50, discountable: false };
     expect(discountFor(wholesale, line)).toBe(0);
   });
-
-  it.each([
-    ['wholesale office', wholesale, 'office', 10, 600],
-    ['wholesale uncategorised', wholesale, 'other', 10, 0],
-    ['retail below a dozen', retail, 'kitchen', 11, 0],
-    ['retail two dozen', retail, 'kitchen', 24, 2000],
-  ])(
-    'applies legacy category pricing: %s',
-    (_label, customer, category, quantity, expected) => {
-      forceFlag('FLAG_02_TIERED_PRICING', false);
-      expect(discountFor(customer, { category, unitPriceCents: 1000, quantity })).toBe(expected);
-    },
-  );
 });
 
 describe('loyaltyDiscountCents', () => {

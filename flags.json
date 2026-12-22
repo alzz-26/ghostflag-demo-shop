@@ -1,19 +1,5 @@
 [
   {
-    "id": "FLAG_02_TIERED_PRICING",
-    "type": "release",
-    "environments": {
-      "dev": 100,
-      "staging": 100,
-      "prod": 100
-    },
-    "daysSinceLastChange": 74,
-    "targetingRules": [],
-    "overrides": [],
-    "winningValue": true,
-    "owner": "team-pricing"
-  },
-  {
     "id": "FLAG_03_ZONE_SHIPPING",
     "type": "release",
     "environments": {
