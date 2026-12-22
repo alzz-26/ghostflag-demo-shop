@@ -1,8 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { forceFlag, resetForcedFlags } from '../src/flags/client.js';
+import { describe, expect, it, vi } from 'vitest';
 import { estimateDeliveryDays, quoteShipping } from '../src/services/shipping.js';
-
-afterEach(resetForcedFlags);
 
 describe('quoteShipping', () => {
   it.each([
@@ -18,15 +15,6 @@ describe('quoteShipping', () => {
     expect(() => quoteShipping({ country, weightGrams: 100, express: false })).toThrow(
       'Unsupported country',
     );
-  });
-
-  it.each([
-    ['US', 2000, 799],
-    ['US', 8000, 1249],
-    ['CA', 2000, 3099],
-  ])('quotes the legacy flat rate to %s for %i g', (country, weightGrams, expected) => {
-    forceFlag('FLAG_03_ZONE_SHIPPING', false);
-    expect(quoteShipping({ country, weightGrams, express: false })).toBe(expected);
   });
 });
 

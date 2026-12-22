@@ -15,9 +15,6 @@ const ZONES = new Map([
 const EXPRESS_DAYS_SAVED = 2;
 const DEFAULT_DELIVERY_DAYS = 10;
 
-const LEGACY_FLAT_CENTS = 799;
-const LEGACY_INCLUDED_KILOS = 5;
-
 function zoneFor(country) {
   const zone = ZONES.get(country);
   if (!zone) {
@@ -26,33 +23,14 @@ function zoneFor(country) {
   return zone;
 }
 
-function legacyHeavySurcharge(kilos) {
-  return (kilos - LEGACY_INCLUDED_KILOS) * 150;
-}
-
-function legacyCustomsFee(kilos) {
-  return 1500 + kilos * 400;
-}
-
 export function quoteShipping({ country, weightGrams, express }) {
   const zone = zoneFor(country);
   let cents = 0;
   if (weightGrams > 0) {
     const kilos = Math.ceil(weightGrams / 1000);
-    if (isEnabled('FLAG_03_ZONE_SHIPPING')) {
-      cents = zone.baseCents + kilos * zone.perKiloCents;
-      if (express) {
-        cents += zone.expressCents;
-      }
-    } else {
-      cents = LEGACY_FLAT_CENTS;
-      if (country === 'US') {
-        if (kilos > LEGACY_INCLUDED_KILOS) {
-          cents += legacyHeavySurcharge(kilos);
-        }
-      } else {
-        cents += legacyCustomsFee(kilos);
-      }
+    cents = zone.baseCents + kilos * zone.perKiloCents;
+    if (express) {
+      cents += zone.expressCents;
     }
   }
   return cents;
