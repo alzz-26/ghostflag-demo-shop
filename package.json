@@ -1,0 +1,25 @@
+{
+  "name": "ghostflag-demo-shop",
+  "version": "1.0.0",
+  "description": "Demo e-commerce service used as a testbed for automated stale feature-flag removal",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "supertest": "^7.1.0",
+    "vitest": "^5.1.2"
+  }
+}

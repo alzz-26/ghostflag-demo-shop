@@ -1,0 +1,122 @@
+[
+  {
+    "id": "FLAG_01_NEW_CHECKOUT",
+    "type": "release",
+    "environments": { "dev": 100, "staging": 100, "prod": 100 },
+    "daysSinceLastChange": 95,
+    "targetingRules": [],
+    "overrides": [],
+    "winningValue": true,
+    "owner": "team-checkout"
+  },
+  {
+    "id": "FLAG_02_TIERED_PRICING",
+    "type": "release",
+    "environments": { "dev": 100, "staging": 100, "prod": 100 },
+    "daysSinceLastChange": 74,
+    "targetingRules": [],
+    "overrides": [],
+    "winningValue": true,
+    "owner": "team-pricing"
+  },
+  {
+    "id": "FLAG_03_ZONE_SHIPPING",
+    "type": "release",
+    "environments": { "dev": 100, "staging": 100, "prod": 100 },
+    "daysSinceLastChange": 62,
+    "targetingRules": [],
+    "overrides": [],
+    "winningValue": true,
+    "owner": "team-fulfilment"
+  },
+  {
+    "id": "FLAG_04_SMART_RECOMMENDATIONS",
+    "type": "release",
+    "environments": { "dev": 100, "staging": 100, "prod": 100 },
+    "daysSinceLastChange": 48,
+    "targetingRules": [],
+    "overrides": [],
+    "winningValue": true,
+    "owner": "team-discovery"
+  },
+  {
+    "id": "FLAG_05_INVENTORY_RESERVATIONS",
+    "type": "release",
+    "environments": { "dev": 100, "staging": 100, "prod": 100 },
+    "daysSinceLastChange": 41,
+    "targetingRules": [],
+    "overrides": [],
+    "winningValue": true,
+    "owner": "team-fulfilment"
+  },
+  {
+    "id": "FLAG_06_ABANDONED_PROMO_BANNER",
+    "type": "release",
+    "environments": { "dev": 0, "staging": 0, "prod": 0 },
+    "daysSinceLastChange": 90,
+    "targetingRules": [],
+    "overrides": [],
+    "winningValue": false,
+    "owner": "team-growth"
+  },
+  {
+    "id": "FLAG_07_LEGACY_INVOICE_TOTAL",
+    "type": "release",
+    "environments": { "dev": 100, "staging": 100, "prod": 100 },
+    "daysSinceLastChange": 60,
+    "targetingRules": [],
+    "overrides": [],
+    "winningValue": true,
+    "owner": "team-billing"
+  },
+  {
+    "id": "FLAG_08_PAYMENT_KILL_SWITCH",
+    "type": "kill-switch",
+    "environments": { "dev": 100, "staging": 100, "prod": 100 },
+    "daysSinceLastChange": 120,
+    "targetingRules": [],
+    "overrides": [],
+    "winningValue": true,
+    "owner": "team-billing"
+  },
+  {
+    "id": "FLAG_09_STAGING_MISMATCH",
+    "type": "release",
+    "environments": { "dev": 100, "staging": 0, "prod": 100 },
+    "daysSinceLastChange": 60,
+    "targetingRules": [],
+    "overrides": [],
+    "winningValue": true,
+    "owner": "team-fulfilment"
+  },
+  {
+    "id": "FLAG_10_FRESH_SEARCH_RANKER",
+    "type": "release",
+    "environments": { "dev": 100, "staging": 100, "prod": 100 },
+    "daysSinceLastChange": 4,
+    "targetingRules": [],
+    "overrides": [],
+    "winningValue": true,
+    "owner": "team-discovery"
+  },
+  {
+    "id": "FLAG_11_BETA_OVERRIDE_PRICING",
+    "type": "release",
+    "environments": { "dev": 100, "staging": 100, "prod": 100 },
+    "daysSinceLastChange": 60,
+    "targetingRules": [],
+    "overrides": ["beta-testers", "enterprise-acct-42"],
+    "winningValue": true,
+    "owner": "team-pricing"
+  },
+  {
+    "id": "FLAG_12_DYNAMIC_THEME",
+    "type": "release",
+    "environments": { "dev": 100, "staging": 100, "prod": 100 },
+    "daysSinceLastChange": 90,
+    "targetingRules": [],
+    "overrides": [],
+    "winningValue": true,
+    "owner": "team-storefront"
+  }
+]

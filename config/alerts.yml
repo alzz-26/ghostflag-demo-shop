@@ -1,0 +1,13 @@
+# Alert routing for the demo shop. Rules may be scoped to a feature flag.
+alerts:
+  - name: checkout-error-rate
+    metric: http.orders.5xx_ratio
+    threshold: 0.02
+    window: 5m
+    notify: team-checkout
+  - name: reservation-conflicts
+    metric: inventory.reservation.conflicts
+    threshold: 25
+    window: 10m
+    flag: FLAG_05_INVENTORY_RESERVATIONS
+    notify: team-fulfilment
