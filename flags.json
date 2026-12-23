@@ -99,19 +99,5 @@
     "overrides": [],
     "winningValue": true,
     "owner": "team-storefront"
-  },
-  {
-    "id": "FLAG_14_LOYALTY_PERKS",
-    "type": "release",
-    "environments": {
-      "dev": 100,
-      "staging": 100,
-      "prod": 100
-    },
-    "daysSinceLastChange": 44,
-    "targetingRules": [],
-    "overrides": [],
-    "winningValue": true,
-    "owner": "team-growth"
   }
 ]
