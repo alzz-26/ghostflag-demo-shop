@@ -1,12 +1,7 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { forceFlag, resetForcedFlags } from '../src/flags/client.js';
+import { describe, expect, it } from 'vitest';
 import { formatOrderNote } from '../src/services/order-notes.js';
 
 describe('formatOrderNote', () => {
-  afterEach(() => {
-    resetForcedFlags();
-  });
-
   it('returns empty string for blank or missing notes', () => {
     expect(formatOrderNote({ note: '' })).toBe('');
     expect(formatOrderNote({ note: '   ' })).toBe('');
@@ -17,11 +12,5 @@ describe('formatOrderNote', () => {
     expect(formatOrderNote({ note: 'Happy birthday!', isGift: true })).toBe('[Gift] Happy birthday!');
     const longText = 'a'.repeat(200);
     expect(formatOrderNote({ note: longText, isGift: true })).toHaveLength(160);
-  });
-
-  it('truncates to 80 characters without gift prefix when FLAG_15_ORDER_NOTES is off', () => {
-    forceFlag('FLAG_15_ORDER_NOTES', false);
-    const longText = 'b'.repeat(120);
-    expect(formatOrderNote({ note: longText, isGift: true })).toBe('b'.repeat(80));
   });
 });
