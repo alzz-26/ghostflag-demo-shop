@@ -101,20 +101,6 @@
     "owner": "team-storefront"
   },
   {
-    "id": "FLAG_13_GIFT_WRAP",
-    "type": "release",
-    "environments": {
-      "dev": 100,
-      "staging": 100,
-      "prod": 100
-    },
-    "daysSinceLastChange": 52,
-    "targetingRules": [],
-    "overrides": [],
-    "winningValue": true,
-    "owner": "team-checkout"
-  },
-  {
     "id": "FLAG_14_LOYALTY_PERKS",
     "type": "release",
     "environments": {
