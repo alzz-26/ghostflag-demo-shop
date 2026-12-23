@@ -99,19 +99,5 @@
     "overrides": [],
     "winningValue": true,
     "owner": "team-storefront"
-  },
-  {
-    "id": "FLAG_15_ORDER_NOTES",
-    "type": "release",
-    "environments": {
-      "dev": 100,
-      "staging": 100,
-      "prod": 100
-    },
-    "daysSinceLastChange": 38,
-    "targetingRules": [],
-    "overrides": [],
-    "winningValue": true,
-    "owner": "team-checkout"
   }
 ]
